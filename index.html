@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>EURODEX - Pokédex Animali Europei</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="eurodex">
+        <!-- HEADER STILE POKEDEX -->
+        <div class="header">
+            <div class="leds">
+                <div class="led red"></div>
+                <div class="led blue"></div>
+                <div class="led green"></div>
+            </div>
+            <h1><i class="fas fa-paw"></i> EURODEX <span>Enciclopedia Animali Europei</span></h1>
+            <div class="badge">
+                <i class="fas fa-pokeball"></i>
+                <span id="seenCounter">0</span> / <span id="totalCounter">30</span>
+                <span style="font-size: 0.7rem;">visti</span>
+            </div>
+        </div>
+
+        <!-- CONTENITORE PRINCIPALE -->
+        <div class="main-container">
+            <!-- COLONNA SINISTRA: IMMAGINE GRANDE + INFO -->
+            <div class="left-panel">
+                <div class="image-container" id="imageContainer">
+                    <img id="mainImage" src="images/volpe.jpg" alt="Animale">
+                    <div class="swipe-indicator">
+                        <i class="fas fa-chevron-up"></i> SWIPE <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <div class="animal-info">
+                    <div class="number-badge" id="animalNumber">N° 001</div>
+                    <h2 id="animalName">Volpe Rossa</h2>
+                    <p class="scientific" id="scientificName"><i class="fas fa-microscope"></i> Vulpes vulpes</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-weight-hanging"></i>
+                            <span id="weight">5-12 kg</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-ruler"></i>
+                            <span id="length">60-90 cm</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span id="lifespan">2-5 anni</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <span id="population">Comunissima</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-tree"></i> FAMIGLIA</span>
+                            <span id="family" class="detail-value">Canidi</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-leaf"></i> HABITAT</span>
+                            <span id="habitat" class="detail-value">Boschi, praterie, città</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-utensils"></i> ALIMENTAZIONE</span>
+                            <span id="diet" class="detail-value">Onnivora</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-brain"></i> COMPORTAMENTO</span>
+                            <span id="behavior" class="detail-value">Notturna, solitaria</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-shield-alt"></i> CONSERVAZIONE</span>
+                            <span id="conservation" class="detail-value">Rischio minimo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-lightbulb"></i> CURIOSITÀ</span>
+                            <span id="curiosity" class="detail-value">Usa il campo magnetico terrestre per cacciare</span>
+                        </div>
+                    </div>
+                    
+                    <button id="seenBtn" class="seen-button">
+                        <i class="fas fa-pokeball"></i> SEGNA COME VISTO
+                    </button>
+                </div>
+            </div>
+
+            <!-- COLONNA DESTRA: LISTA ANIMALI -->
+            <div class="right-panel">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cerca animale...">
+                </div>
+                <div class="animals-list" id="animalsList"></div>
+            </div>
+        </div>
+
+        <!-- MAPPA EUROPA (sotto le colonne) -->
+        <div class="map-section">
+            <h3><i class="fas fa-map-marked-alt"></i> DISTRIBUZIONE IN EUROPA</h3>
+            <div class="map-container">
+                <svg id="europeMap" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                    <!-- SCANDINAVIA / NORD -->
+                    <path id="region-nord" class="map-region" d="M250,20 L350,15 L430,50 L400,100 L340,120 L270,105 L230,70 Z" />
+                    <!-- ISOLE BRITANNICHE / OVEST -->
+                    <path id="region-ovest" class="map-region" d="M70,100 L170,90 L210,140 L190,200 L130,210 L60,180 L40,140 Z" />
+                    <!-- EUROPA CENTRALE -->
+                    <path id="region-centro" class="map-region" d="M210,110 L320,100 L360,160 L310,210 L240,200 L190,160 Z" />
+                    <!-- EUROPA ORIENTALE -->
+                    <path id="region-est" class="map-region" d="M370,70 L500,60 L550,120 L510,180 L430,200 L380,160 Z" />
+                    <!-- PENISOLA IBERICA / SUD-OVEST -->
+                    <path id="region-sud" class="map-region" d="M130,220 L200,230 L230,270 L190,310 L120,290 L90,250 Z" />
+                    <!-- BALCANI / SUD-EST -->
+                    <path id="region-balcani" class="map-region" d="M310,220 L410,210 L460,260 L410,310 L340,290 L290,250 Z" />
+                    
+                    <text x="330" y="70" class="map-label">NORD</text>
+                    <text x="120" y="150" class="map-label">OVEST</text>
+                    <text x="260" y="155" class="map-label">CENTRO</text>
+                    <text x="450" y="125" class="map-label">EST</text>
+                    <text x="150" y="265" class="map-label">SUD</text>
+                    <text x="360" y="260" class="map-label">BALCANI</text>
+                </svg>
+            </div>
+            <div class="map-legend">
+                <span><i class="fas fa-square-full" style="color: #4CAF50;"></i> Presente</span>
+                <span><i class="fas fa-square-full" style="color: #FFC107;"></i> Raro</span>
+                <span><i class="fas fa-square-full" style="color: #95a5a6;"></i> Assente</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PER INGRANDIRE IMMAGINE -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Ingrandimento">
+            <button class="modal-close"><i class="fas fa-times"></i> Chiudi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
